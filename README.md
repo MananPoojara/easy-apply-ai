@@ -29,22 +29,23 @@ Tell it what you want, share your résumé and preferences, and let it help you 
 
 ## Get started
 
-### 1. Install the skill
+### 1. Install the skill with npm tooling
 
-For Codex, clone this repository into your skills directory:
+Run this in your terminal. Vercel’s Skills CLI lets you choose from detected or supported agents.
 
 ```bash
-mkdir -p ~/.codex/skills
-git clone https://github.com/MananPoojara/easy-apply-ai.git ~/.codex/skills/easy-apply-ai
+npx skills add MananPoojara/easy-apply-ai --skill easy-apply-ai --global
 ```
 
-Start a new Codex session, then invoke the skill:
+For a non-interactive install, select agents explicitly. This example installs for Codex, Claude Code, and OpenCode in one step.
 
-```text
-$easy-apply-ai Ask what kind of work I want, then help me set up my job search.
+```bash
+npx skills add MananPoojara/easy-apply-ai --skill easy-apply-ai --global --agent codex claude-code opencode --yes
 ```
 
-For other agent hosts, install this folder according to their Agent Skills instructions. The skill's instructions are in [SKILL.md](SKILL.md).
+Use `--agent '*' --yes` to deliberately target every agent in the installer’s current support list, or omit `--global` for a project install. To verify or update a global install, run `npx skills list --global` or `npx skills update easy-apply-ai --global`. For an unlisted client that supports Agent Skills, copy the whole skill folder into that client’s documented skills directory. [Supported agents and install locations](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+
+Start a fresh session and ask the agent to use `easy-apply-ai`. Codex accepts `$easy-apply-ai`, and Claude Code uses `/easy-apply-ai`.
 
 ### 2. Start with what you want to do
 
@@ -64,9 +65,10 @@ The skill should search from those stated interests, then connect suitable openi
 
 With a connected mailbox, the agent can check recruiter replies and delivery failures, look for previous applications, and send application emails when you authorize it.
 
-1. **Codex desktop or ChatGPT:** Open **Plugins** or **Settings → Plugins**, find Gmail or Outlook Email, install it if prompted, and select **Connect**. In a Codex task view that shows **Sources → Use plugins**, select the installed plugin there.
-2. **Claude Code:** Open [Claude connectors](https://claude.ai/customize/connectors), connect Gmail or Microsoft 365, then run `/mcp` in Claude Code while signed in with the same Claude account.
-3. **Need help?** Ask the agent to check which connector your setup supports and install or configure it when authorized. This includes Codex CLI setups that need an MCP server. Sign in directly with the provider and review the access it requests. The agent verifies the connection with a read-only search of your application mailbox. See the [email setup guide](references/email-setup.md) for commands and troubleshooting.
+1. **Codex CLI:** Run `/plugins`, install or enable Gmail (or Outlook Email when available), then complete the provider sign-in. Open a fresh session after installation.
+2. **Codex desktop or ChatGPT:** Open **Plugins** or **Settings → Plugins**, find Gmail or Outlook Email, install it if prompted, and select **Connect**. In a Codex task view that shows **Sources → Use plugins**, select the installed plugin there.
+3. **Claude Code:** Open [Claude connectors](https://claude.ai/customize/connectors), connect Gmail or Microsoft 365, then run `/mcp` in Claude Code while signed in with the same Claude account.
+4. **Need help?** Ask the agent to check which connector your setup supports and install or configure it when authorized. The agent checks account access and whether the tools can search, send, and attach files before choosing an email route. Sign in directly with the provider and review the access it requests. The agent verifies the connection with a read-only search of your application mailbox. See the [email setup guide](references/email-setup.md) for commands and troubleshooting.
 
 ```text
 Help me connect my job-search email. Use the built-in connector if available.
@@ -99,7 +101,14 @@ Apply using authorized, available tools
 Record the outcome and follow up
 ```
 
-For sustained searches, you can set a target and, if your agent host supports persistent goals, explicitly ask it to use one. A goal is not a guarantee of a recurring schedule or uninterrupted execution. The skill can also delegate a bounded search lane when your host supports subagents and another priority task is active.
+### Run to a target
+
+```text
+Use easy-apply-ai to run my job search. Set a persistent goal for 20 confirmed
+applications today in my local time zone. Use my existing profile and tracker.
+```
+
+That request lets the skill start or reuse the goal when its host exposes goal controls to the agent. In Codex CLI, if the current session requires the interactive command, the skill gives you a ready-to-paste `/goal` command and can continue the current batch. For clients without persistent goals, it works through the target in the current session and records progress so you can resume. See [running to a target](references/target-runs.md) for how continuation and checkpoints work.
 
 ## Privacy and control
 
