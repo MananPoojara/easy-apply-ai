@@ -103,12 +103,11 @@ Record the outcome and follow up
 
 ### Run to a target
 
-```text
-Use easy-apply-ai to run my job search. Set a persistent goal for 20 confirmed
-applications today in my local time zone. Use my existing profile and tracker.
-```
+When you first set up an application run, the agent asks:
 
-That request lets the skill start or reuse the goal when its host exposes goal controls to the agent. In Codex CLI, if the current session requires the interactive command, the skill gives you a ready-to-paste `/goal` command and can continue the current batch. For clients without persistent goals, it works through the target in the current session and records progress so you can resume. See [running to a target](references/target-runs.md) for how continuation and checkpoints work.
+> How many applications should I aim for today? Should I keep going until I reach that number, or do one batch and check in?
+
+You can reply **“60, keep going”**. If you’ve already shared a target or run preference, the agent only asks for what’s missing. Choosing to keep going lets the skill start or reuse a goal when the session exposes those controls. In Codex CLI, if the current session requires the interactive command, the skill gives you a ready-to-paste `/goal` command and can continue the current batch. For clients without persistent goals, it works through the target in the current session and records progress so you can resume. See [running to a target](references/target-runs.md) for how continuation and checkpoints work.
 
 ## Privacy and control
 

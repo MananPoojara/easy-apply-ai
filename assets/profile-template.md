@@ -12,6 +12,7 @@ Last updated: [date] · Timezone: [timezone]
 - Compensation expectations and currency: [confirm or unknown]
 - Notice period and work schedule: [confirm or unknown]
 - Daily target and checkpoint: [confirm]
+- Run preference: [keep going to the target or do one batch and check in]
 
 ## Evidence
 - Résumé location: [private path]
