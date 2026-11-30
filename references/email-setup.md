@@ -10,6 +10,7 @@ Check the tools exposed to this session, even if the user has previously connect
 | --- | --- |
 | Gmail or Outlook tools are missing | Enable the official plugin or connector in the current host if available. When the host loads changes at startup, resume in a fresh session. If the plugin is installed on another client or workspace, check access in this session. |
 | Sign-in required or expired authorization | Reconnect the same mailbox through the provider or run the host’s documented OAuth sign-in command. Verify mailbox search again afterward. |
+| Tool requires an account or `link_id` argument | Select the intended account from the current connector’s advertised accounts and pass its runtime ID to the tool. Retry the read-only check before asking the user to reconnect. Keep account IDs out of shared files. |
 | Wrong account | Ask the user to select the intended account in the provider flow and repeat the read-only check. |
 | Search works, but send or attachments are unavailable | Use the connection for replies and deduplication. Use an authorized official form or prepare the email for the user to send with the résumé attached. Never send a bare application when the employer requires the résumé. |
 | Access denied or temporarily unavailable | Report the specific error. Check the provider’s scopes or workspace policy for access denials. For transient errors or rate limits, reuse the existing connection and retry when permitted. Continue research and other verified channels. |
